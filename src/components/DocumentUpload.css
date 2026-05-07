@@ -1,0 +1,136 @@
+.document-upload {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.document-upload h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.upload-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.upload-zone {
+  background-color: var(--bg-secondary);
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.upload-zone:hover {
+  border-color: var(--accent-primary);
+  background-color: #323232;
+}
+
+.upload-zone.dragging {
+  border-color: var(--accent-secondary);
+  background-color: #2a3a35;
+  transform: scale(1.02);
+}
+
+.upload-zone.processing {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.upload-icon {
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+
+.upload-icon svg {
+  filter: drop-shadow(0 0 10px rgba(118, 185, 0, 0.3));
+}
+
+.upload-text {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.upload-subtext {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.supported-formats {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--bg-tertiary);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.file-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+  text-align: center;
+}
+
+.file-size {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.analyze-button {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Animation for file upload */
+@keyframes uploadPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(118, 185, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(118, 185, 0, 0);
+  }
+}
+
+.upload-zone.dragging {
+  animation: uploadPulse 1.5s ease-in-out infinite;
+}
