@@ -2,9 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { ActiveHighlight } from '../types';
 import './DocumentViewer.css';
 import * as pdfjsLib from 'pdfjs-dist';
+import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 // Set up the worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface DocumentViewerProps {
   file: File | null;

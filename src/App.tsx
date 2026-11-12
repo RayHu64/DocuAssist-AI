@@ -66,10 +66,10 @@ function App() {
         <div className="header-content">
           <div className="logo-section">
             <div className="logo">
-              <span className="logo-text">Papertrail</span>
+              <span className="logo-text">DocuAssist AI</span>
             </div>
             <div className="powered-by">
-              Powered by <span className="nvidia-brand">NVIDIA Nemotron</span>
+              Powered by <span className="nvidia-brand">NVIDIA NIM</span>
             </div>
           </div>
           <p className="tagline">

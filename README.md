@@ -1,8 +1,12 @@
-# DocuAssist AI / Papertrail
+# DocuAssist AI
 
 DocuAssist AI is a full-stack document understanding assistant that helps users turn long PDF documents into structured summaries, extracted data, source references, and recommended next steps.
 
-The project was built as an AI/RAG portfolio project for document intelligence use cases such as grant applications, funding documents, compliance paperwork, and financial templates.
+It started as a team project at an NVIDIA hackathon at Santa Clara University, aimed at document-heavy work such as grant applications, funding documents, compliance paperwork, and financial templates. This repository is my portfolio version: the full frontend plus a simplified FastAPI backend.
+
+![DocuAssist AI analyzing a sample grant PDF](docs/screenshot.png)
+
+*Screenshot taken in mock mode with a fictional sample PDF, so the answers come from built-in sample data rather than a live model.*
 
 ## Demo Workflow
 
@@ -105,3 +109,8 @@ npm run dev
 
 This repository intentionally excludes `.env`, `.env.local`, virtual environments, `node_modules`, build artifacts, and local caches.
 
+## Limitations
+
+- The simplified backend sends only the first 12,000 characters of the extracted text to the model, so later parts of a long PDF are not analyzed. The hackathon version split documents into chunks and retrieved the relevant ones with embeddings (RAG); that part is not included here.
+- Scanned PDFs without a text layer are not supported (no OCR).
+- Chat sessions are kept in memory and are lost when the backend restarts.
