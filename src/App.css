@@ -453,3 +453,44 @@
     width: 100%;
   }
 }
+
+.demo-banner {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.demo-banner strong {
+  color: var(--text-primary);
+}
+
+.demo-banner a {
+  color: var(--accent-primary, #76b900);
+}
+
+.sample-cta {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.sample-button {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.25rem;
+}
+
+.sample-button:hover {
+  border-color: var(--accent-primary, #76b900);
+}
+
+.sample-error {
+  color: #ff6b6b;
+  margin-top: 0.75rem;
+}

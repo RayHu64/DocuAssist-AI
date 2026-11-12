@@ -6,6 +6,9 @@ import { ActiveHighlight, UnifiedDocumentAnalysis } from './types';
 import { analyzeDocument, sessionManager } from './services/api';
 import './App.css';
 
+const isDemo = import.meta.env.VITE_USE_MOCK_API === 'true';
+const SAMPLE_PDF = 'Community_Health_Grant_2026.pdf';
+
 function App() {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [showAnalysis, setShowAnalysis] = useState(false);
@@ -20,6 +23,17 @@ function App() {
     setActiveHighlight(null);
     setAnalysisResult(null);
     setError(null);
+  };
+
+  const handleUseSample = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}sample/${SAMPLE_PDF}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const blob = await response.blob();
+      handleFileSelect(new File([blob], SAMPLE_PDF, { type: 'application/pdf' }));
+    } catch (err) {
+      setError(`Could not load the sample document: ${err instanceof Error ? err.message : err}`);
+    }
   };
 
   const handleStartAnalysis = async () => {
@@ -78,6 +92,16 @@ function App() {
         </div>
       </header>
 
+      {isDemo && (
+        <div className="demo-banner" role="note">
+          <strong>Demo mode:</strong> this page runs without a backend, so the analysis and chat
+          answers are built-in sample data, not a live model.{' '}
+          <a href="https://github.com/RayHu64/DocuAssist-AI" target="_blank" rel="noreferrer">
+            View the source
+          </a>
+        </div>
+      )}
+
       <main className="app-main">
         {!uploadedFile ? (
           <div className="container">
@@ -89,6 +113,14 @@ function App() {
               </p>
             </div>
             <DocumentUpload onFileSelect={handleFileSelect} isProcessing={false} />
+            {isDemo && (
+              <div className="sample-cta">
+                <button type="button" className="sample-button" onClick={handleUseSample}>
+                  No PDF handy? Try a sample grant document
+                </button>
+                {error && <p className="sample-error">{error}</p>}
+              </div>
+            )}
           </div>
         ) : !showAnalysis ? (
           <div className="container">

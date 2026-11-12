@@ -4,6 +4,8 @@ DocuAssist AI is a full-stack document understanding assistant that helps users 
 
 It started as a team project at an NVIDIA hackathon at Santa Clara University, aimed at document-heavy work such as grant applications, funding documents, compliance paperwork, and financial templates. This repository is my portfolio version: the full frontend plus a simplified FastAPI backend.
 
+**[Try the live demo](https://rayhu64.github.io/DocuAssist-AI/)** (mock mode: no backend or API key, answers are sample data).
+
 ![DocuAssist AI analyzing a sample grant PDF](docs/screenshot.png)
 
 *Screenshot taken in mock mode with a fictional sample PDF, so the answers come from built-in sample data rather than a live model.*
